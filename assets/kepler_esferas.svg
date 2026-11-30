@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.34264 -3.25021 10.68528 7.80148" role="img" aria-labelledby="title desc">
+<title id="title">Apilamiento compacto de esferas iguales</title>
+<desc id="desc">Treinta esferas en capas cuadradas encajadas de un empaquetamiento cúbico centrado en las caras.</desc>
+<defs><radialGradient id="sphere" cx="30%" cy="25%" r="75%"><stop offset="0" stop-color="#ffdda0"/><stop offset=".45" stop-color="#e8ad51"/><stop offset="1" stop-color="#b66c29"/></radialGradient></defs>
+<g fill="url(#sphere)" stroke="#8d592c" stroke-width=".025"><circle cx="0.00000" cy="0.00000" r="1"/>
+<circle cx="-1.41421" cy="0.57521" r="1"/>
+<circle cx="1.41421" cy="0.57521" r="1"/>
+<circle cx="0.00000" cy="-0.71674" r="1"/>
+<circle cx="-2.82843" cy="1.15042" r="1"/>
+<circle cx="0.00000" cy="1.15042" r="1"/>
+<circle cx="2.82843" cy="1.15042" r="1"/>
+<circle cx="-1.41421" cy="-0.14152" r="1"/>
+<circle cx="1.41421" cy="-0.14152" r="1"/>
+<circle cx="0.00000" cy="-1.43347" r="1"/>
+<circle cx="-4.24264" cy="1.72564" r="1"/>
+<circle cx="-1.41421" cy="1.72564" r="1"/>
+<circle cx="1.41421" cy="1.72564" r="1"/>
+<circle cx="4.24264" cy="1.72564" r="1"/>
+<circle cx="-2.82843" cy="0.43369" r="1"/>
+<circle cx="0.00000" cy="0.43369" r="1"/>
+<circle cx="2.82843" cy="0.43369" r="1"/>
+<circle cx="-1.41421" cy="-0.85826" r="1"/>
+<circle cx="1.41421" cy="-0.85826" r="1"/>
+<circle cx="-2.82843" cy="2.30085" r="1"/>
+<circle cx="0.00000" cy="2.30085" r="1"/>
+<circle cx="2.82843" cy="2.30085" r="1"/>
+<circle cx="0.00000" cy="-2.15021" r="1"/>
+<circle cx="-1.41421" cy="1.00890" r="1"/>
+<circle cx="1.41421" cy="1.00890" r="1"/>
+<circle cx="0.00000" cy="-0.28305" r="1"/>
+<circle cx="-1.41421" cy="2.87606" r="1"/>
+<circle cx="1.41421" cy="2.87606" r="1"/>
+<circle cx="0.00000" cy="1.58411" r="1"/>
+<circle cx="0.00000" cy="3.45127" r="1"/></g>
+</svg>

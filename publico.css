@@ -1,0 +1,7 @@
+/* Only the public reading mode changes. The deck retains its own theme. */
+.demo-inline .demo-local-note {
+  display: block;
+  font-size: calc(11px * var(--inline-scale));
+  padding: calc(3px * var(--inline-scale)) calc(10px * var(--inline-scale));
+}
+.demo-inline .demo-local-scroll { line-height: 1.15; }

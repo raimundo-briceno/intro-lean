@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 20 176 86" role="img" aria-labelledby="title desc">
+<title id="title">Fermat: caso cúbico</title>
+<desc id="desc">a al cubo más b al cubo es distinto de c al cubo, para a, b y c enteros positivos.</desc>
+<text x="96" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#275878">a³ + b³ ≠ c³</text>
+<text x="96" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#398c85">a, b, c ∈ ℤ<tspan font-size="16" baseline-shift="sub">&gt;0</tspan></text>
+</svg>

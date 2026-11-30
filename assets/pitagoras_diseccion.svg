@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="390" viewBox="0 0 420 390" role="img" aria-labelledby="title description">
+  <title id="title">Pitágoras por disección</title>
+  <desc id="description">Un cuadrado de lado a más b contiene cuatro triángulos rectángulos congruentes de catetos a y b. Sus hipotenusas, de longitud c, delimitan el cuadrado central de área c al cuadrado.</desc>
+  <style>
+    .edge { fill: none; stroke: #153b53; stroke-width: 2.4; stroke-linejoin: round; }
+    .right-angle { fill: none; stroke: #153b53; stroke-width: 1.5; }
+    .label { fill: #153b53; font-family: "STIX Two Text", "Cambria Math", "Latin Modern Math", Georgia, "Times New Roman", serif; text-anchor: middle; }
+    .variable { font-style: italic; }
+  </style>
+  <!-- Exact dissection with scaled legs a = 120, b = 180. -->
+  <g fill="#e3f1ed">
+    <polygon points="60,40 180,40 60,220"/>
+    <polygon points="360,40 360,160 180,40"/>
+    <polygon points="360,340 240,340 360,160"/>
+    <polygon points="60,340 60,220 240,340"/>
+  </g>
+  <polygon points="180,40 360,160 240,340 60,220" fill="#fffdf7"/>
+  <rect class="edge" x="60" y="40" width="300" height="300"/>
+  <polygon class="edge" points="180,40 360,160 240,340 60,220"/>
+  <g class="right-angle">
+    <path d="M60 55 H75 V40"/>
+    <path d="M345 40 V55 H360"/>
+    <path d="M360 325 H345 V340"/>
+    <path d="M75 340 V325 H60"/>
+  </g>
+  <g class="label">
+    <text class="variable" x="120" y="26" font-size="26">a</text>
+    <text class="variable" x="270" y="26" font-size="26">b</text>
+    <text class="variable" x="278" y="89" font-size="26">c</text>
+    <text x="210" y="202" font-size="37"><tspan class="variable">c</tspan><tspan dy="-13" font-size="24">2</tspan></text>
+    <text x="102" y="107" font-size="21"><tspan class="variable">ab</tspan><tspan>/2</tspan></text>
+  </g>
+</svg>
