@@ -507,7 +507,7 @@
       if (typeof config.code !== 'string') continue;
       staticDemos.delete(key);
       // La ejecución local sigue disponible aunque no haya conexión a Internet.
-      offlineDemos.add(key); // Lectura inmediata; ejecutar solo a petición del visitante.
+      if (!navigator.onLine) offlineDemos.add(key); // Lean online por defecto; lectura si se inicia sin conexión.
     }
     document.querySelectorAll('.slides .proof-inline-open[data-open-demo], .slides .basic-types-open[data-open-demo]').forEach(expand => {
       const key = expand.dataset.openDemo;
