@@ -278,16 +278,21 @@
     const separatorCount = slides.filter(isSeparator).length;
     $('index-summary').textContent = archiveCover
       ? `${backupCount} respaldos · ${referenceCount} láminas de referencias · archivo completo de consulta`
-      : `Portada + ${numberedSlides.length - 1} diapositivas · ${backupCount} respaldos seleccionados${separatorCount ? ` · ${separatorCount} separadores` : ''}${candidates.length ? ` · ${candidates.length} candidata${candidates.length > 1 ? 's' : ''}` : ''}${totalSeconds ? ` · ${durationLabel(totalSeconds)} de exposición` : ''} · 5 min de preguntas`;
+      : `Portada + ${numberedSlides.length - 1} diapositivas${separatorCount ? ` · ${separatorCount} separadores` : ''}${candidates.length ? ` · ${candidates.length} candidata${candidates.length > 1 ? 's' : ''}` : ''}${totalSeconds ? ` · ${durationLabel(totalSeconds)} de exposición` : ''} · 5 min de preguntas`;
     const groups = [{ title: archiveCover ? 'Archivo completo' : 'Portada', entries: archiveCover ? [archiveCover] : [] }];
     if (archiveCover) $('index-title').textContent = 'Índice de respaldos y referencias';
     const explanation = document.querySelector('#index-panel .panel-explanation');
     const collectionLink = document.createElement('a');
-    collectionLink.href = archiveCover ? 'charla_lean4.html#/respaldos' : 'respaldos_lean4.html';
+    collectionLink.href = archiveCover ? 'charla_lean4.html#/cierre' : 'respaldos_lean4.html';
     collectionLink.textContent = archiveCover ? 'Volver a la charla' : 'Abrir el archivo completo de respaldos';
     collectionLink.target = '_blank';
     collectionLink.rel = 'noopener';
-    explanation.replaceChildren(document.createTextNode('Material de consulta, fuera del tiempo principal. '), collectionLink);
+    if (archiveCover) {
+      explanation.replaceChildren(collectionLink);
+    } else {
+      explanation.replaceChildren();
+      explanation.hidden = true;
+    }
     let chapterTitle = '';
     for (const slide of mainSlides) {
       const groupTitle = isChapter(slide)

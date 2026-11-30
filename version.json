@@ -36,5 +36,8 @@
     "Charla Lean 4/tema.css": "58ba93eb31c606ee28aba7b7b18b99939c33e80765b1940f48a8b4b32851e432",
     "Sharkovsky's Theorem/sharkovsky3.lean": "647408dde9dba90adc3e5347da69b34d7367b177c0176f9ca091c813c55a7c4c",
     "Sharkovsky's Theorem/sharkovsky4.lean": "0bf019d08af65bf51ea4cde6c89ed19ad535813a42b33c5e7170f287e635122d"
-  }
+  },
+  "last_slide": "cierre",
+  "content_slides": 15,
+  "appendices_in_main": false
 }

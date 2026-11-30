@@ -3043,7 +3043,7 @@ margin-right: 0; }
 <div class="chapter-summary">
 <p>Todos los ejemplos, explicaciones y referencias</p>
 </div>
-<p><a href="charla_lean4.html#/respaldos" class="archive-link">Volver a la charla</a></p>
+<p><a href="charla_lean4.html#/cierre" class="archive-link">Volver a la charla</a></p>
 <aside class="notes">
 <p><strong>Para exponer</strong></p>
 <ul>
@@ -3052,7 +3052,7 @@ margin-right: 0; }
 <p><strong>Si surge una pregunta</strong></p>
 <ul>
 <li><strong>Contenido:</strong> tres referencias, R1–R3, y 56 respaldos, A1–A56. No tienen tiempo asignado al recorrido principal.</li>
-<li><strong>Numeración:</strong> la selección de la charla tiene sus propios números A1–A12; los enlaces permiten localizar el mismo material en ambas ediciones.</li>
+<li><strong>Numeración:</strong> la presentación pública termina en la lámina 15; las referencias R1–R3 y los respaldos A1–A56 se consultan en este archivo separado.</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -3249,7 +3249,7 @@ display:block!important;
 </div>
 <div class="archive-edition-only archive-access">
 <p>Colección completa: 56 respaldos y tres láminas de referencias.<br>
-<a href="charla_lean4.html#/respaldos" target="_blank" rel="noopener">Volver a la selección de la charla</a></p>
+<a href="charla_lean4.html#/cierre" target="_blank" rel="noopener">Volver al cierre de la charla</a></p>
 </div>
 <aside class="notes">
 <p><strong>Para exponer</strong></p>
@@ -9650,16 +9650,21 @@ window.QuartoSupport = function () {
     const separatorCount = slides.filter(isSeparator).length;
     $('index-summary').textContent = archiveCover
       ? `${backupCount} respaldos · ${referenceCount} láminas de referencias · archivo completo de consulta`
-      : `Portada + ${numberedSlides.length - 1} diapositivas · ${backupCount} respaldos seleccionados${separatorCount ? ` · ${separatorCount} separadores` : ''}${candidates.length ? ` · ${candidates.length} candidata${candidates.length > 1 ? 's' : ''}` : ''}${totalSeconds ? ` · ${durationLabel(totalSeconds)} de exposición` : ''} · 5 min de preguntas`;
+      : `Portada + ${numberedSlides.length - 1} diapositivas${separatorCount ? ` · ${separatorCount} separadores` : ''}${candidates.length ? ` · ${candidates.length} candidata${candidates.length > 1 ? 's' : ''}` : ''}${totalSeconds ? ` · ${durationLabel(totalSeconds)} de exposición` : ''} · 5 min de preguntas`;
     const groups = [{ title: archiveCover ? 'Archivo completo' : 'Portada', entries: archiveCover ? [archiveCover] : [] }];
     if (archiveCover) $('index-title').textContent = 'Índice de respaldos y referencias';
     const explanation = document.querySelector('#index-panel .panel-explanation');
     const collectionLink = document.createElement('a');
-    collectionLink.href = archiveCover ? 'charla_lean4.html#/respaldos' : 'respaldos_lean4.html';
+    collectionLink.href = archiveCover ? 'charla_lean4.html#/cierre' : 'respaldos_lean4.html';
     collectionLink.textContent = archiveCover ? 'Volver a la charla' : 'Abrir el archivo completo de respaldos';
     collectionLink.target = '_blank';
     collectionLink.rel = 'noopener';
-    explanation.replaceChildren(document.createTextNode('Material de consulta, fuera del tiempo principal. '), collectionLink);
+    if (archiveCover) {
+      explanation.replaceChildren(collectionLink);
+    } else {
+      explanation.replaceChildren();
+      explanation.hidden = true;
+    }
     let chapterTitle = '';
     for (const slide of mainSlides) {
       const groupTitle = isChapter(slide)
