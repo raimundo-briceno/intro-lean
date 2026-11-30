@@ -30,7 +30,6 @@
   let activeDemo = null;
   let demoReturnFocus = null;
   let indexReturnFocus = null;
-  let notesReturnFocus = null;
   let sorryVisible = false;
   let sorryReturnFocus = null;
   let sorryInertState = [];
@@ -134,32 +133,14 @@
     scheduleInlineDemos();
   }
 
-  function closeNotes(restore = true) {
-    $('notes-panel').hidden = true;
-    $('toggle-notes').setAttribute('aria-expanded', 'false');
-    if (restore) restoreFocus(notesReturnFocus);
-    scheduleInlineDemos();
-  }
-
   function toggleIndex() {
     if (!$('index-panel').hidden) { closeIndex(); return; }
     indexReturnFocus = document.activeElement?.closest('.talk-panel') ? $('toggle-index') : document.activeElement;
-    closeNotes(false);
     $('index-panel').hidden = false;
     $('toggle-index').setAttribute('aria-expanded', 'true');
     const selected = $('index-content').querySelector('[aria-current="step"]');
     (selected || $('close-index')).focus({ preventScroll: true });
     selected?.scrollIntoView({ block: 'nearest' });
-    scheduleInlineDemos();
-  }
-
-  function toggleNotes() {
-    if (!$('notes-panel').hidden) { closeNotes(); return; }
-    notesReturnFocus = document.activeElement?.closest('.talk-panel') ? $('toggle-notes') : document.activeElement;
-    closeIndex(false);
-    $('notes-panel').hidden = false;
-    $('toggle-notes').setAttribute('aria-expanded', 'true');
-    $('close-notes').focus({ preventScroll: true });
     scheduleInlineDemos();
   }
 
@@ -239,7 +220,6 @@
     document.body.classList.remove('quiet-controls-visible');
     if (isQuietSlide()) {
       closeIndex(false);
-      closeNotes(false);
       focusStage();
     }
     $('previous-slide').disabled = index === 0;
@@ -258,13 +238,6 @@
       if (Number(button.dataset.slide) === index) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
-    const notes = slide.querySelector('aside.notes, .notes');
-    $('notes-content').innerHTML = notes ? notes.innerHTML : '<p>Esta diapositiva no tiene notas.</p>';
-    $('notes-content').scrollTop = 0;
-    const time = slide.dataset.time;
-    const notesLabel = isChapter(slide) ? `Parte ${slide.dataset.chapter}`
-      : isAppendixDivider(slide) ? 'Separador' : slideLabel(slide);
-    $('notes-slide-label').textContent = `${notesLabel} · ${slideTitle(slide)}${time ? ` · ${time}` : ''}`;
     syncInlineDemos();
   }
 
@@ -626,7 +599,7 @@
       // Attributes supply a real initial viewport even before CSS layout.
       demo.frame.width = String(Math.ceil(frameWidth));
       demo.frame.height = String(Math.ceil(frameHeight));
-      demo.panel.inert = !$('index-panel').hidden || !$('notes-panel').hidden;
+      demo.panel.inert = !$('index-panel').hidden;
       demo.panel.hidden = false;
       syncDemoMode(key, demo);
     }
@@ -738,7 +711,6 @@
     const demo = demoPanels.get(key) || createDemoPanel(key, config);
     if (!demo) return;
     demoReturnFocus = trigger || document.activeElement;
-    closeNotes(false);
     closeIndex(false);
     for (const existing of demoPanels.values()) existing.panel.hidden = true;
     activeDemo = key;
@@ -840,7 +812,6 @@
     }
     if (event.key === 'Escape') {
       if (!$('index-panel').hidden) closeIndex();
-      else if (!$('notes-panel').hidden) closeNotes();
       else if (isQuietSlide()) {
         event.preventDefault();
         const show = document.body.classList.toggle('quiet-controls-visible');
@@ -853,12 +824,11 @@
     // Let the local code scroll without advancing the slide behind it.
     if (target.closest('.demo-local-scroll') && ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) return;
     if ([' ', 'Enter'].includes(event.key) && target.closest('button, a')) return;
-    if (quietControlsHidden() && ['i', 'n'].includes(key)) return;
+    if (quietControlsHidden() && key === 'i') return;
     if (key === 'i') { event.preventDefault(); toggleIndex(); return; }
-    if (key === 'n') { event.preventDefault(); toggleNotes(); return; }
     if (key === 'f') { event.preventDefault(); toggleFullscreen(); return; }
     // Arrow, Space and Home/End keys within a side panel must not move the slides behind it.
-    if (!$('index-panel').hidden || !$('notes-panel').hidden) return;
+    if (!$('index-panel').hidden) return;
     if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); navigate(currentIndex() + 1); }
     if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); navigate(currentIndex() - 1); }
     if (event.key === 'Home') { event.preventDefault(); navigate(0); }
@@ -914,8 +884,6 @@
     $('next-slide').addEventListener('click', () => navigate(currentIndex() + 1));
     $('toggle-index').addEventListener('click', toggleIndex);
     $('close-index').addEventListener('click', () => closeIndex());
-    $('toggle-notes').addEventListener('click', toggleNotes);
-    $('close-notes').addEventListener('click', () => closeNotes());
     $('toggle-sorry').addEventListener('click', event => openSorry(event.currentTarget));
     $('sorry-overlay').addEventListener('click', event => {
       event.preventDefault();
@@ -967,13 +935,6 @@
         event.preventDefault();
         openDemo(button.dataset.openDemo, button);
       });
-    });
-    // Las notas se copian al panel al navegar; sus enlaces necesitan delegación.
-    $('notes-content').addEventListener('click', event => {
-      const link = event.target.closest('a[data-open-demo]');
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      openDemo(link.dataset.openDemo, $('toggle-notes'));
     });
     document.querySelectorAll('[data-copy-demo]').forEach(button => {
       button.addEventListener('click', () => copyDemo(button.dataset.copyDemo, button));
